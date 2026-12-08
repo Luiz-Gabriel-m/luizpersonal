@@ -1,0 +1,118 @@
+---
+import '../styles/components/spotlight.css';
+import '../styles/sections/plans.css';
+import Icon from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const plans = [
+  {
+    id: 'online',
+    badge: '100% online',
+    title: 'Consultoria online',
+    subtitle: 'via app MFIT Personal',
+    text: 'Treino individualizado no aplicativo, para você seguir de onde estiver, com acompanhamento próximo e ajustes pelo caminho.',
+    featured: true,
+    benefits: [
+      'Avaliação inicial e definição de objetivo',
+      'Treino periodizado e individualizado',
+      'Vídeo de execução em cada exercício',
+      'Registro de cargas e histórico de evolução',
+      'Suporte direto pelo aplicativo',
+      'Ajustes conforme a sua progressão',
+    ],
+    cta: { label: 'Começar consultoria online', placement: 'planos-online' },
+    secondary: null,
+  },
+  {
+    id: 'personalizado',
+    badge: 'Acompanhamento individual',
+    title: 'Treinamento personalizado',
+    subtitle: 'formato combinado com o Luiz',
+    text: 'Para quem quer um acompanhamento ainda mais próximo. Formato, local e horários são combinados diretamente comigo.',
+    featured: false,
+    benefits: [
+      'Planejamento individual completo',
+      'Periodização para o seu objetivo',
+      'Atenção à técnica e à execução',
+      'Acompanhamento de evolução',
+      'Suporte direto',
+    ],
+    cta: { label: 'Fazer meu cadastro', placement: 'planos-personalizado' },
+    secondary: { label: 'Consultar disponibilidade' },
+  },
+];
+---
+
+<section class="section plans" id="planos" aria-labelledby="plans-title" data-plans>
+  <div class="container">
+    <header class="plans__head">
+      <p class="pill" data-reveal>Planos & acompanhamento</p>
+      <h2 class="section-title" id="plans-title" data-reveal>
+        Escolha como <em>quer treinar.</em>
+      </h2>
+      <p class="section-lead" data-reveal>
+        O cadastro é feito na página oficial do MFIT Personal, onde você também confere valores e condições de cada
+        plano.
+      </p>
+    </header>
+
+    <div class="plans__grid">
+      {
+        plans.map((plan, index) => (
+          <div class="plans__cell" data-reveal style={`--reveal-delay:${index * 120}ms`}>
+            <article
+              class:list={['plan', 'tactile', { 'plan--featured': plan.featured }]}
+              data-spotlight
+              aria-labelledby={`plan-${plan.id}-title`}
+            >
+              <span class="spotlight" aria-hidden="true" />
+              <span class="plan__badge">{plan.badge}</span>
+              <h3 class="plan__title" id={`plan-${plan.id}-title`}>
+                {plan.title}
+                <span class="plan__subtitle">{plan.subtitle}</span>
+              </h3>
+              <p class="plan__text">{plan.text}</p>
+              <ul class="plan__benefits">
+                {plan.benefits.map((benefit) => (
+                  <li>
+                    <Icon name="check" class="plan__check" />
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <div class="plan__actions">
+                <a
+                  class:list={['btn', plan.featured ? 'btn--primary' : 'btn--outline-brand']}
+                  href={mfitLink(plan.cta.placement)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {plan.cta.label}
+                  <Icon name="arrow" />
+                </a>
+                {plan.secondary && (
+                  <a class="plan__link" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+                    <Icon name="instagram" />
+                    {plan.secondary.label}
+                  </a>
+                )}
+              </div>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+
+    <aside class="plans__contact" data-reveal aria-label="Contato pelo Instagram">
+      <span class="plans__contact-icon" aria-hidden="true"><Icon name="message" /></span>
+      <p class="plans__contact-text">
+        <strong>Ficou em dúvida sobre qual escolher?</strong>
+        Me chama no Direct e eu te ajudo a decidir.
+      </p>
+      <a class="btn btn--ghost plans__contact-btn" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+        <Icon name="instagram" />
+        {site.instagram.handle}
+      </a>
+    </aside>
+  </div>
+</section>

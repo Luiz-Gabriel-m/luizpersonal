@@ -1,0 +1,95 @@
+.preloader {
+  display: none;
+}
+
+.js .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--bg-primary);
+  contain: strict;
+  transition:
+    transform 900ms var(--ease-out),
+    visibility 0s linear 900ms;
+  animation: preloader-failsafe 0s linear 6s forwards;
+}
+
+.js.is-loaded .preloader {
+  transform: translate3d(0, -100%, 0);
+  visibility: hidden;
+}
+
+.preloader__inner {
+  width: min(560px, calc(100vw - var(--gutter) * 2));
+  display: grid;
+  gap: var(--space-md);
+  transition: opacity 400ms ease, transform 600ms var(--ease-out);
+}
+
+.js.is-loaded .preloader__inner {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+}
+
+.preloader__name,
+.preloader__tag {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.preloader__tag {
+  justify-self: end;
+  color: var(--text-muted);
+}
+
+.preloader__count {
+  font-size: clamp(4.5rem, 2.5rem + 10vw, 9.5rem);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  height: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.preloader__pct {
+  color: var(--brand-primary);
+}
+
+.preloader__track {
+  height: 3px;
+  overflow: hidden;
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+.preloader__bar {
+  display: block;
+  height: 100%;
+  background: var(--brand-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    transform: translate3d(0, -100%, 0);
+    visibility: hidden;
+  }
+}
+
+.preloader__count [data-preloader-count] {
+  display: inline-block;
+  width: 3ch;
+  text-align: right;
+}

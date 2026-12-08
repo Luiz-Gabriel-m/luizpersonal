@@ -1,0 +1,73 @@
+---
+import '../styles/sections/hero.css';
+import Icon from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const sample = [
+  { name: 'Agachamento livre', sets: '4 × 8–10' },
+  { name: 'Leg press 45°', sets: '3 × 10–12' },
+  { name: 'Stiff com barra', sets: '3 × 10' },
+  { name: 'Cadeira extensora', sets: '3 × 12–15' },
+  { name: 'Panturrilha em pé', sets: '4 × 15' },
+];
+---
+
+<section class="hero" id="topo" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow" data-hero-in>Personal Trainer · Consultoria Online</p>
+      <h1 class="hero__title" id="hero-title" data-hero-in>
+        <span class="hero__line">Treino com</span>
+        <span class="hero__line"><em>método.</em></span>
+        <span class="hero__line hero__line--outline">Resultado</span>
+        <span class="hero__line">com constância.</span>
+      </h1>
+      <p class="hero__lead" data-hero-in>
+        Sou <strong>{site.name}</strong>. Monto o seu treino a partir da sua rotina, do seu objetivo e do seu nível
+        atual — e acompanho cada etapa pelo app MFIT Personal para você evoluir sem adivinhação.
+      </p>
+      <div class="hero__actions" data-hero-in>
+        <a class="btn btn--primary btn--lg" href={mfitLink('hero')} target="_blank" rel="noopener noreferrer">
+          Quero meu treino
+          <Icon name="arrow" />
+        </a>
+        <a class="btn btn--ghost btn--lg" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          Ver Instagram
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__card" aria-label="Exemplo de ficha de treino no aplicativo" data-hero-in>
+      <div class="plan-card">
+        <div class="plan-card__head">
+          <span class="plan-card__app">MFIT Personal</span>
+          <span class="plan-card__badge">Exemplo</span>
+        </div>
+        <p class="plan-card__title">Treino A <span>· Inferiores</span></p>
+        <ol class="plan-card__list">
+          {
+            sample.map((item, index) => (
+              <li class="plan-card__item">
+                <span class="plan-card__index">{String(index + 1).padStart(2, '0')}</span>
+                <span class="plan-card__name">{item.name}</span>
+                <span class="plan-card__sets">{item.sets}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="plan-card__foot">
+          <span>Vídeo de execução em cada exercício</span>
+          <span class="plan-card__dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <a class="hero__scroll" href="#metodo" aria-label="Rolar para o método">
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

@@ -1,0 +1,45 @@
+---
+import '../styles/sections/footer.css';
+import Icon from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__mark" aria-hidden="true">LH</span>
+      <div>
+        <p class="site-footer__name">{site.name}</p>
+        <p class="site-footer__role">{site.role} · Consultoria online</p>
+      </div>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Links do rodapé">
+      <a href="#metodo">Método</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+
+    <div class="site-footer__social">
+      <a
+        class="site-footer__ig"
+        href={site.instagram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Instagram ${site.instagram.handle}`}
+      >
+        <Icon name="instagram" />
+      </a>
+      <a class="btn btn--primary site-footer__cta" href={mfitLink('footer')} target="_blank" rel="noopener noreferrer">
+        Matricule-se
+      </a>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© {year} {site.name}. Todos os direitos reservados.</p>
+    <p>Matrículas e pagamentos processados pela plataforma MFIT Personal.</p>
+  </div>
+</footer>

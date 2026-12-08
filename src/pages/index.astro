@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Methodology from '../components/Methodology.astro';
+import About from '../components/About.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import VlTechCredit from '../components/VlTechCredit.astro';
+---
+
+<Layout>
+  <Preloader />
+  <Header />
+  <main id="conteudo" tabindex="-1">
+    <Hero />
+    <Marquee />
+    <Methodology />
+    <About />
+    <Plans />
+    <Faq />
+    <FinalCta />
+  </main>
+  <Footer />
+  <VlTechCredit />
+</Layout>

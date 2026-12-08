@@ -1,0 +1,117 @@
+---
+import '../styles/variables.css';
+import '../styles/layout.css';
+import { site, mfitLink } from '../data/site';
+import { faq } from '../data/faq';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImage = new URL(site.ogImage, site.url).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#luiz-henrique-campos`,
+      name: site.name,
+      jobTitle: site.role,
+      url: site.url,
+      image: ogImage,
+      sameAs: [site.instagram.url],
+      mainEntityOfPage: { '@id': `${site.url}/#website` },
+      knowsAbout: ['Treinamento personalizado', 'Hipertrofia', 'Emagrecimento', 'Condicionamento físico', 'Performance'],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${site.url}/#consultoria`,
+      name: 'Consultoria fitness e treinamento personalizado',
+      description: site.description,
+      url: site.url,
+      serviceType: 'Personal trainer / consultoria online',
+      category: ['Hipertrofia', 'Emagrecimento', 'Condicionamento físico', 'Performance'],
+      inLanguage: 'pt-BR',
+      provider: { '@id': `${site.url}/#luiz-henrique-campos` },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: mfitLink('jsonld'),
+        name: 'MFIT Personal',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/#faq`,
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${site.url}/#luiz-henrique-campos` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline src="/js/boot-flag.js"></script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0a1119" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href="/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.role}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`${site.name} — ${site.role}`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+.agents
+.git
+.vscode
+padrao-criacao
+processo-criacao-local
+*.zip
+AGENTS.md
+CHECKLIST-ENTREGA.md
+README.md
+scripts

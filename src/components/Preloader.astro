@@ -1,0 +1,15 @@
+---
+import '../styles/sections/preloader.css';
+import { site } from '../data/site';
+---
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader__inner">
+    <p class="preloader__name">{site.name}</p>
+    <p class="preloader__count"><span data-preloader-count>0</span><span class="preloader__pct">%</span></p>
+    <div class="preloader__track">
+      <span class="preloader__bar" data-preloader-bar></span>
+    </div>
+    <p class="preloader__tag">{site.role}</p>
+  </div>
+</div>

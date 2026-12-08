@@ -1,0 +1,96 @@
+---
+import '../styles/components/spotlight.css';
+import '../styles/sections/methodology.css';
+import Icon, { type IconName } from './Icon.astro';
+import { mfitLink } from '../data/site';
+
+const steps: { title: string; text: string; icon: IconName; tags: string[] }[] = [
+  {
+    title: 'Avaliação & objetivo',
+    text: 'Entendo seu histórico, rotina, limitações e onde você quer chegar. Daqui sai o ponto de partida real do seu treino.',
+    icon: 'target',
+    tags: ['Anamnese completa', 'Meta definida'],
+  },
+  {
+    title: 'Prescrição individualizada',
+    text: 'Monto seu programa do zero, com divisão, volume, intensidade e descanso pensados para o seu nível e a sua estrutura.',
+    icon: 'clipboard',
+    tags: ['Periodização', 'Sem planilha genérica'],
+  },
+  {
+    title: 'Acompanhamento no app MFIT Personal',
+    text: 'Seu treino fica organizado no aplicativo, com vídeo de execução em cada exercício e registro das suas cargas.',
+    icon: 'phone',
+    tags: ['Vídeos de execução', 'Registro de cargas'],
+  },
+  {
+    title: 'Ajustes contínuos & evolução',
+    text: 'Acompanho seus registros e retornos e ajusto o treino conforme você progride, mantendo o estímulo certo em cada fase.',
+    icon: 'chart',
+    tags: ['Progressão', 'Suporte direto'],
+  },
+];
+---
+
+<section class="section methodology" id="metodo" aria-labelledby="methodology-title" data-methodology>
+  <div class="container">
+    <header class="methodology__head">
+      <p class="pill" data-reveal>Metodologia</p>
+      <h2 class="section-title methodology__title" id="methodology-title" data-reveal>
+        Um processo claro, <em>do primeiro dia à próxima meta.</em>
+      </h2>
+      <p class="section-lead methodology__lead" data-reveal>
+        Quatro etapas que se repetem a cada fase do seu treinamento. Você sempre sabe o que está fazendo e por quê.
+      </p>
+    </header>
+
+    <ol class="methodology__flow" id="como-funciona" aria-label="Como funciona, em quatro etapas">
+      {
+        steps.map((step, index) => (
+          <li class="methodology__item" data-reveal data-step style={`--reveal-delay:${index * 110}ms`}>
+            <span class="methodology__node" aria-hidden="true">
+              <span class="methodology__node-dot" />
+            </span>
+            <article class="method-step tactile" data-spotlight>
+              <span class="spotlight" aria-hidden="true" />
+              <div class="method-step__top">
+                <span class="method-step__icon">
+                  <Icon name={step.icon} />
+                </span>
+                <span class="method-step__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 class="method-step__title">
+                <span class="visually-hidden">Etapa {index + 1}: </span>
+                {step.title}
+              </h3>
+              <p class="method-step__text">{step.text}</p>
+              <ul class="method-step__tags" aria-label="Destaques da etapa">
+                {step.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="methodology__app" data-reveal>
+      <div class="methodology__app-copy">
+        <p class="methodology__app-title">Tudo dentro do app MFIT Personal</p>
+        <ul class="methodology__app-list">
+          <li><Icon name="video" /> Vídeos de execução</li>
+          <li><Icon name="dumbbell" /> Séries, cargas e descanso</li>
+          <li><Icon name="pulse" /> Histórico de evolução</li>
+          <li><Icon name="message" /> Contato direto comigo</li>
+        </ul>
+      </div>
+      <a class="btn btn--primary" href={mfitLink('metodologia')} target="_blank" rel="noopener noreferrer">
+        Começar minha avaliação
+        <Icon name="arrow" />
+      </a>
+    </div>
+  </div>
+</section>

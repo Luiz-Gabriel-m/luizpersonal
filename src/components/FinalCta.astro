@@ -1,0 +1,28 @@
+---
+import '../styles/sections/final-cta.css';
+import Icon from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+---
+
+<section class="final-cta" id="comecar" aria-labelledby="final-cta-title">
+  <div class="final-cta__glow" aria-hidden="true"></div>
+  <div class="container final-cta__inner">
+    <p class="pill" data-reveal>O próximo treino é o primeiro</p>
+    <h2 class="final-cta__title" id="final-cta-title" data-reveal>
+      Bora <em>começar?</em>
+    </h2>
+    <p class="final-cta__lead" data-reveal>
+      Faça sua matrícula, responda a avaliação e receba um treino feito para você.
+    </p>
+    <div class="final-cta__actions" data-reveal>
+      <a class="btn btn--primary btn--lg" href={mfitLink('cta-final')} target="_blank" rel="noopener noreferrer">
+        Quero começar agora
+        <Icon name="arrow" />
+      </a>
+      <a class="btn btn--ghost btn--lg" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+        <Icon name="instagram" />
+        Falar no Instagram
+      </a>
+    </div>
+  </div>
+</section>

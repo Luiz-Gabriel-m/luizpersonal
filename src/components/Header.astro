@@ -1,0 +1,64 @@
+---
+import '../styles/sections/header.css';
+import Icon from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const links = [
+  { href: '#metodo', label: 'Metodologia' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#planos', label: 'Planos' },
+  { href: '#duvidas', label: 'Dúvidas' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="#topo" aria-label={`${site.name} — início`}>
+      <span class="brand__mark" aria-hidden="true">LH</span>
+      <span class="brand__text">
+        <span class="brand__name">{site.name}</span>
+        <span class="brand__role">{site.role}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="menu-principal" aria-label="Navegação principal" data-nav>
+      <ul class="site-nav__list">
+        {
+          links.map((link) => (
+            <li>
+              <a class="site-nav__link" href={link.href} data-nav-link>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="site-nav__actions">
+        <a
+          class="site-nav__ig"
+          href={site.instagram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram ${site.instagram.handle}`}
+        >
+          <Icon name="instagram" />
+        </a>
+        <a class="btn btn--primary site-nav__cta" href={mfitLink('header')} target="_blank" rel="noopener noreferrer">
+          Começar agora
+        </a>
+      </div>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-controls="menu-principal"
+      aria-expanded="false"
+      aria-label="Abrir menu"
+      data-nav-toggle
+    >
+      <span class="nav-toggle__line"></span>
+      <span class="nav-toggle__line"></span>
+    </button>
+  </div>
+</header>

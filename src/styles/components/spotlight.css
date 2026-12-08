@@ -1,0 +1,47 @@
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--brand-rgb), 0.16) 0%,
+    rgba(var(--brand-rgb), 0.06) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease;
+  will-change: transform;
+}
+
+[data-spotlight].is-lit .spotlight {
+  opacity: 1;
+}
+
+.tactile {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) ease,
+    background-color var(--dur-base) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.tactile:active {
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}

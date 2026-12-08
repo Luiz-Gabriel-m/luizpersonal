@@ -1,0 +1,66 @@
+.final-cta {
+  position: relative;
+  padding-block: var(--space-section);
+  text-align: center;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.final-cta__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -55%;
+  width: min(1200px, 140vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--brand-rgb), 0.16) 0%,
+    rgba(var(--brand-rgb), 0.06) 32%,
+    rgba(var(--brand-rgb), 0.015) 55%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.final-cta__inner {
+  display: grid;
+  justify-items: center;
+}
+
+.final-cta__title {
+  margin-top: var(--space-lg);
+  font-size: var(--fs-display);
+  font-weight: 900;
+  font-stretch: var(--stretch-display);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.final-cta__title em {
+  font-style: normal;
+  color: var(--brand-primary);
+}
+
+.final-cta__lead {
+  margin-top: var(--space-lg);
+  max-width: 48ch;
+  font-size: var(--fs-lg);
+  color: var(--text-secondary);
+}
+
+.final-cta__actions {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 480px) {
+  .final-cta__actions .btn {
+    width: 100%;
+  }
+}

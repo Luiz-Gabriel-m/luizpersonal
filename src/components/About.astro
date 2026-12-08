@@ -1,0 +1,92 @@
+---
+import { existsSync } from 'node:fs';
+import '../styles/sections/about.css';
+import Icon, { type IconName } from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const PHOTO_PATH = '/assets/images/luiz-henrique-campos.webp';
+const PHOTO_WIDTH = 960;
+const PHOTO_HEIGHT = 1200;
+const hasPhoto = existsSync(new URL(`../../public${PHOTO_PATH}`, import.meta.url));
+
+const focus: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Hipertrofia', text: 'Ganho de massa muscular com progressão bem dosada.', icon: 'dumbbell' },
+  { title: 'Emagrecimento', text: 'Perda de gordura preservando a massa magra.', icon: 'pulse' },
+  { title: 'Condicionamento físico', text: 'Mais fôlego, força e disposição no dia a dia.', icon: 'target' },
+  { title: 'Performance', text: 'Treino direcionado para render mais no que você faz.', icon: 'chart' },
+];
+---
+
+<section class="section about" id="sobre" aria-labelledby="about-title">
+  <div class="container about__inner">
+    <figure class="about__media" data-reveal>
+      {
+        hasPhoto ? (
+          <img
+            class="about__photo"
+            src={PHOTO_PATH}
+            width={PHOTO_WIDTH}
+            height={PHOTO_HEIGHT}
+            alt={`${site.name}, ${site.role.toLowerCase()}`}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div class="about__fallback" role="img" aria-label={`${site.name} — ${site.role}`}>
+            <span class="about__fallback-mark" aria-hidden="true">
+              LH
+            </span>
+            <span class="about__fallback-name">{site.name}</span>
+            <span class="about__fallback-role">{site.role}</span>
+          </div>
+        )
+      }
+      <figcaption class="about__caption">
+        <Icon name="instagram" />
+        {site.instagram.handle}
+      </figcaption>
+    </figure>
+
+    <div class="about__copy">
+      <p class="pill" data-reveal>Sobre</p>
+      <h2 class="section-title" id="about-title" data-reveal>
+        {site.name.split(' ').slice(0, 2).join(' ')} <em>{site.name.split(' ').slice(2).join(' ')}</em>
+      </h2>
+      <p class="section-lead" data-reveal>
+        Sou personal trainer e trabalho com treino personalizado de verdade: cada programa nasce da sua avaliação, do
+        seu objetivo e da sua rotina, e evolui junto com você.
+      </p>
+      <p class="about__text" data-reveal>
+        Meu foco é tirar o achismo do seu treino. Você recebe um plano claro, aprende a executar cada exercício com
+        segurança e tem acompanhamento próximo para ajustar o caminho sempre que precisar.
+      </p>
+
+      <ul class="about__focus" aria-label="Áreas de atuação">
+        {
+          focus.map((item, index) => (
+            <li class="about__focus-item" data-reveal style={`--reveal-delay:${index * 80}ms`}>
+              <span class="about__focus-icon">
+                <Icon name={item.icon} />
+              </span>
+              <span>
+                <strong class="about__focus-title">{item.title}</strong>
+                <span class="about__focus-text">{item.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="about__actions" data-reveal>
+        <a class="btn btn--primary" href={mfitLink('sobre')} target="_blank" rel="noopener noreferrer">
+          Treinar com o Luiz
+          <Icon name="arrow" />
+        </a>
+        <a class="btn btn--ghost" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          Acompanhar no Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

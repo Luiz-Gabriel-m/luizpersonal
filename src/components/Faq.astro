@@ -1,0 +1,37 @@
+---
+import '../styles/sections/faq.css';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { faq as items } from '../data/faq';
+---
+
+<section class="section faq" id="duvidas" aria-labelledby="faq-title" data-faq>
+  <div class="container faq__inner">
+    <div class="faq__head">
+      <p class="pill" data-reveal>Dúvidas frequentes</p>
+      <h2 class="section-title" id="faq-title" data-reveal>
+        Antes de <em>começar.</em>
+      </h2>
+      <p class="faq__aside" data-reveal>
+        Não encontrou sua dúvida?
+        <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Pergunte no Instagram</a>.
+      </p>
+    </div>
+
+    <div class="faq__list" data-reveal>
+      {
+        items.map((item, index) => (
+          <details class="faq-item" name="faq" open={index === 0}>
+            <summary class="faq-item__q">
+              <span>{item.q}</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <Icon name="plus" />
+              </span>
+            </summary>
+            <p class="faq-item__a">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
