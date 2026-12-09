@@ -22,3 +22,5 @@ processo-criacao-local/
 Thumbs.db
 .idea/
 *.tmp
+
+/assets/

@@ -5,6 +5,7 @@ import { site, mfitLink } from '../data/site';
 
 const links = [
   { href: '#metodo', label: 'Metodologia' },
+  { href: '#cafe', label: 'Café' },
   { href: '#sobre', label: 'Sobre' },
   { href: '#planos', label: 'Planos' },
   { href: '#duvidas', label: 'Dúvidas' },
@@ -14,7 +15,15 @@ const links = [
 <header class="site-header" data-header>
   <div class="container site-header__bar">
     <a class="brand" href="#topo" aria-label={`${site.name} — início`}>
-      <span class="brand__mark" aria-hidden="true">LH</span>
+      <img
+        class="brand__mark"
+        src="/assets/images/logo-lh.webp"
+        width="44"
+        height="44"
+        alt=""
+        loading="eager"
+        decoding="async"
+      />
       <span class="brand__text">
         <span class="brand__name">{site.name}</span>
         <span class="brand__role">{site.role}</span>

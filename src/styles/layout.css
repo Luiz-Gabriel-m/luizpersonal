@@ -257,6 +257,10 @@ button {
   transform: none;
 }
 
+.js.gsap-reveal [data-reveal] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1;

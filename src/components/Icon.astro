@@ -11,7 +11,12 @@ export type IconName =
   | 'video'
   | 'message'
   | 'dumbbell'
-  | 'pulse';
+  | 'pulse'
+  | 'coffee'
+  | 'calendar'
+  | 'utensils'
+  | 'moon'
+  | 'run';
 
 interface Props {
   name: IconName;
@@ -83,4 +88,23 @@ const { name, class: className } = Astro.props;
   {name === 'message' && <path d="M4.5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 7v6a2.5 2.5 0 0 1-2.5 2.5H8.5l-4 3z" />}
   {name === 'dumbbell' && <path d="M3 12h2M19 12h2M7 8v8M17 8v8M5 10v4M19 10v4M7 12h10" />}
   {name === 'pulse' && <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />}
+  {name === 'coffee' && <path d="M4.5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM15.5 10.5H17a2.5 2.5 0 0 1 0 5h-1.5M3.5 21.5h13" />}
+  {
+    name === 'calendar' && (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4" />
+      </>
+    )
+  }
+  {name === 'utensils' && <path d="M6 3v6.5a2 2 0 0 0 2 2v9.5M10 3v6.5a2 2 0 0 1-2 2M8 3v5M17.5 21V3c-2 1.5-3 4-3 7v3.5h3" />}
+  {name === 'moon' && <path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z" />}
+  {
+    name === 'run' && (
+      <>
+        <circle cx="14.5" cy="4.5" r="1.8" />
+        <path d="M6.5 21l3.5-5.5 3 2.5v3.5M10 15.5l1.5-6.5 3.5 3 3.5.5M11.5 9l-3.5 1-2 3" />
+      </>
+    )
+  }
 </svg>

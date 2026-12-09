@@ -39,13 +39,11 @@
 }
 
 .about__fallback-mark {
-  font-size: clamp(7rem, 4rem + 10vw, 12rem);
-  font-weight: 900;
-  font-stretch: var(--stretch-display);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--brand-primary);
+  width: clamp(120px, 6rem + 6vw, 170px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(var(--brand-rgb), 0.3), 0 24px 60px -20px rgba(var(--brand-rgb), 0.5);
 }
 
 .about__fallback-name {

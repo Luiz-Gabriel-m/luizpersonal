@@ -1,0 +1,223 @@
+.cafe {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(var(--brand-rgb), 0.08), transparent 70%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-elevated) 50%, var(--bg-primary) 100%);
+}
+
+.cafe__head {
+  display: grid;
+  justify-items: center;
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cafe__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cafe__pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-primary);
+}
+
+.cafe__cup-art {
+  width: clamp(130px, 10vw + 80px, 180px);
+  aspect-ratio: 180 / 170;
+  margin-bottom: var(--space-md);
+}
+
+.cafe__cup-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cafe-art__steam {
+  stroke: rgba(var(--brand-rgb), 0.75);
+}
+
+.cafe-art__saucer {
+  fill: var(--navy-light);
+  stroke: rgba(var(--brand-rgb), 0.35);
+  stroke-width: 2;
+}
+
+.cafe-art__cup {
+  fill: var(--surface-card-hover);
+  stroke: var(--brand-primary);
+  stroke-width: 3;
+}
+
+.cafe-art__handle {
+  stroke: var(--brand-primary);
+}
+
+.cafe-art__rim {
+  fill: var(--brand-primary);
+}
+
+.cafe-art__mark {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 900;
+  font-stretch: var(--stretch-display);
+  fill: rgba(238, 244, 247, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.cafe-art__drop {
+  fill: #8a5a3b;
+  opacity: 0;
+}
+
+.cafe__title .cafe__word,
+.cafe__manifesto-text span,
+.cafe__manifesto-text em {
+  display: inline-block;
+}
+
+.cafe__lead {
+  margin-inline: auto;
+}
+
+.cafe__grid {
+  margin-top: var(--space-2xl);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.cafe__cell {
+  display: grid;
+}
+
+.cafe-pill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface-card) 0%, var(--bg-elevated) 100%);
+}
+
+.cafe-pill:hover {
+  border-color: rgba(var(--brand-rgb), 0.45);
+}
+
+.cafe-pill__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.cafe-pill__dose {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.cafe-pill__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cafe-pill__tag svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brand-primary);
+}
+
+.cafe-pill__title {
+  margin-top: var(--space-xs);
+  font-size: clamp(1.5rem, 1.05rem + 1.1vw, 2.125rem);
+  font-weight: 900;
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.cafe-pill__text {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.cafe__manifesto {
+  margin-top: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 50%, rgba(var(--brand-rgb), 0.12), transparent 70%),
+    linear-gradient(120deg, var(--navy) 0%, var(--bg-elevated) 100%);
+}
+
+.cafe__manifesto-text {
+  max-width: 40ch;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  font-stretch: var(--stretch-heading);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.cafe__manifesto-text em {
+  font-style: normal;
+  color: var(--brand-primary);
+}
+
+.cafe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  flex: none;
+}
+
+@media (max-width: 1024px) {
+  .cafe__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cafe__manifesto {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .cafe__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cafe__manifesto {
+    padding: var(--space-lg);
+  }
+  .cafe__actions,
+  .cafe__actions .btn {
+    width: 100%;
+  }
+  .cafe__actions .btn {
+    justify-content: center;
+  }
+}

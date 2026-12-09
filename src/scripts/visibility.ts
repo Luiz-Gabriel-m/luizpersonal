@@ -1,5 +1,4 @@
 export function initOffscreenPause(): void {
-  const marquee = document.querySelector<HTMLElement>('[data-marquee]');
   const hero = document.querySelector<HTMLElement>('.hero');
 
   const state = new Map<Element, boolean>();
@@ -20,7 +19,7 @@ export function initOffscreenPause(): void {
     });
   });
 
-  [marquee, hero].forEach((el) => {
+  [hero].forEach((el) => {
     if (el) observer.observe(el);
   });
 

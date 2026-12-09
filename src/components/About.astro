@@ -12,8 +12,8 @@ const hasPhoto = existsSync(new URL(`../../public${PHOTO_PATH}`, import.meta.url
 const focus: { title: string; text: string; icon: IconName }[] = [
   { title: 'Hipertrofia', text: 'Ganho de massa muscular com progressão bem dosada.', icon: 'dumbbell' },
   { title: 'Emagrecimento', text: 'Perda de gordura preservando a massa magra.', icon: 'pulse' },
-  { title: 'Condicionamento físico', text: 'Mais fôlego, força e disposição no dia a dia.', icon: 'target' },
-  { title: 'Performance', text: 'Treino direcionado para render mais no que você faz.', icon: 'chart' },
+  { title: 'Performance & saúde', text: 'Mais força, fôlego e disposição pra render no dia a dia.', icon: 'chart' },
+  { title: 'Corrida', text: 'Treino para provas de 5k, 10k e 21k, com musculação junto.', icon: 'run' },
 ];
 ---
 
@@ -33,9 +33,15 @@ const focus: { title: string; text: string; icon: IconName }[] = [
           />
         ) : (
           <div class="about__fallback" role="img" aria-label={`${site.name} — ${site.role}`}>
-            <span class="about__fallback-mark" aria-hidden="true">
-              LH
-            </span>
+            <img
+              class="about__fallback-mark"
+              src="/assets/images/logo-lh.webp"
+              width="145"
+              height="145"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
             <span class="about__fallback-name">{site.name}</span>
             <span class="about__fallback-role">{site.role}</span>
           </div>
@@ -48,17 +54,17 @@ const focus: { title: string; text: string; icon: IconName }[] = [
     </figure>
 
     <div class="about__copy">
-      <p class="pill" data-reveal>Sobre</p>
+      <p class="pill" data-reveal>Personal Trainer | Ed. Física</p>
       <h2 class="section-title" id="about-title" data-reveal>
         {site.name.split(' ').slice(0, 2).join(' ')} <em>{site.name.split(' ').slice(2).join(' ')}</em>
       </h2>
       <p class="section-lead" data-reveal>
-        Sou personal trainer e trabalho com treino personalizado de verdade: cada programa nasce da sua avaliação, do
-        seu objetivo e da sua rotina, e evolui junto com você.
+        Sou personal trainer com foco em performance e saúde. Treino personalizado de verdade: cada programa nasce da
+        sua avaliação, do seu objetivo e da sua rotina — online ou presencial.
       </p>
       <p class="about__text" data-reveal>
-        Meu foco é tirar o achismo do seu treino. Você recebe um plano claro, aprende a executar cada exercício com
-        segurança e tem acompanhamento próximo para ajustar o caminho sempre que precisar.
+        Meu trabalho é simples de explicar: tirar o achismo do seu treino. Plano claro, execução bem feita e alguém
+        de olho no caminho. Sem promessa milagrosa e sem dieta impossível — só o que dá pra sustentar.
       </p>
 
       <ul class="about__focus" aria-label="Áreas de atuação">

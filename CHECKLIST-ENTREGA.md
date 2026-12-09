@@ -16,8 +16,11 @@ Verificações manuais complementares (precisam de navegador): ver "Roteiro manu
 - [ ] **Domínio definitivo:** atualizar `src/data/site-url.mjs` (hoje `https://luiztraining.vercel.app`). Canonical, Open Graph, sitemap, robots e JSON-LD derivam daqui.
 - [ ] **Revisão de copy** pelo Luiz (metodologia, sobre, planos, FAQ). Nenhum número, depoimento, credencial ou preço foi inventado.
 - [ ] **Foto:** `public/assets/images/luiz-henrique-campos.webp` (4:5, ~960×1200, < 150 KB). A seção Sobre detecta o arquivo no build; sem ele exibe o fallback com monograma.
-- [ ] **Logo em PNG/SVG sem fundo**, se quiser o logo no site (hoje a identidade foi aplicada por cores e tipografia).
-- [ ] **Treinamento personalizado:** confirmar formato (presencial, local, horários).
+- [ ] **Logo em alta resolução (SVG ou PNG ≥ 512 px):** a versão atual veio do WhatsApp (180 px) e foi recortada no círculo para o header e o ícone do iPhone.
+- [ ] **Vídeo do hero:** loop de 12 s sem áudio (540×960, 1,9 MB) recortado do vídeo do "Café com o Personal". Para trocar, substitua `public/assets/video/hero.mp4` e `hero-poster.webp`.
+- [ ] **Treinamento personalizado:** atendimento presencial confirmado pela bio do Instagram ("Consultoria Online e Presencial"); falta confirmar local e horários.
+- [ ] **Café com o Personal:** as 6 pílulas e o manifesto foram escritos no tom do quadro, sem citar falas reais dos vídeos. Luiz deve revisar e, se quiser, trocar por frases dele.
+- [ ] **Dados da bio usados no site:** "Ed. Física", "Performance • Saúde" e corrida "5k | 10k | 21k" (apresentada como área de atuação). Confirmar com o Luiz.
 - [ ] **Pixels de anúncio (se houver):** URL em `src/scripts/pixels.ts` + domínio no CSP do `vercel.json`.
 
 ## Os 10 itens

@@ -1,0 +1,138 @@
+---
+import '../styles/components/spotlight.css';
+import '../styles/sections/cafe.css';
+import Icon, { type IconName } from './Icon.astro';
+import { site, mfitLink } from '../data/site';
+
+const pills: { tag: string; icon: IconName; title: string; text: string }[] = [
+  {
+    tag: 'Treino',
+    icon: 'dumbbell',
+    title: 'Feito é melhor que perfeito.',
+    text: 'Treino de 40 minutos que acontece ganha do treino de duas horas que fica só no plano. Começa pelo que cabe na sua semana.',
+  },
+  {
+    tag: 'Constância',
+    icon: 'calendar',
+    title: 'Motivação acaba. Hábito fica.',
+    text: 'Não espera dar vontade. Horário marcado, roupa separada e treino tratado como compromisso, igual reunião.',
+  },
+  {
+    tag: 'Alimentação',
+    icon: 'utensils',
+    title: 'Comida de verdade, sem drama.',
+    text: 'Arroz, feijão, proteína, fruta e verdura resolvem muita coisa. Dieta que você não sustenta não serve pra nada.',
+  },
+  {
+    tag: 'Evolução',
+    icon: 'clipboard',
+    title: 'Anota a carga.',
+    text: 'Se você não sabe quanto pegou semana passada, não sabe se evoluiu. No app MFIT Personal fica tudo registrado.',
+  },
+  {
+    tag: 'Recuperação',
+    icon: 'moon',
+    title: 'Descanso também é treino.',
+    text: 'Dormir mal e treinar todo dia no limite não acelera nada. O músculo cresce na recuperação, não só na série.',
+  },
+  {
+    tag: 'Corrida',
+    icon: 'run',
+    title: 'Pressa vira lesão.',
+    text: 'Do primeiro 5k aos 21k: volume que sobe aos poucos e musculação pra aguentar o impacto. Sem pular etapa.',
+  },
+];
+---
+
+<section class="section cafe" id="cafe" aria-labelledby="cafe-title" data-cafe>
+  <div class="container">
+    <header class="cafe__head">
+      <div class="cafe__cup-art" aria-hidden="true" data-cafe-cup>
+        <svg viewBox="0 0 180 170" width="180" height="170" focusable="false">
+          <defs>
+            <clipPath id="cafe-cup-clip">
+              <path d="M38 74h100v24a44 44 0 0 1-44 44h-12a44 44 0 0 1-44-44z" />
+            </clipPath>
+            <linearGradient id="cafe-coffee" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8a5a3b" />
+              <stop offset="1" stop-color="#3a2216" />
+            </linearGradient>
+          </defs>
+          <g class="cafe-art__steam" fill="none" stroke-linecap="round" stroke-width="5">
+            <path data-steam d="M68 58c-9-10 9-16 0-30" />
+            <path data-steam d="M88 54c-9-10 9-17 0-32" />
+            <path data-steam d="M108 58c-9-10 9-16 0-30" />
+          </g>
+          <ellipse class="cafe-art__saucer" data-saucer cx="88" cy="150" rx="70" ry="11" />
+          <g data-cup-body>
+            <path class="cafe-art__handle" d="M138 84h8a18 18 0 0 1 0 36h-12" fill="none" stroke-width="7" />
+            <path class="cafe-art__cup" d="M38 74h100v24a44 44 0 0 1-44 44h-12a44 44 0 0 1-44-44z" />
+            <g clip-path="url(#cafe-cup-clip)">
+              <g data-coffee>
+                <rect x="38" y="82" width="100" height="62" fill="url(#cafe-coffee)" />
+                <ellipse cx="88" cy="84" rx="50" ry="5" fill="#c99668" opacity="0.85" />
+              </g>
+            </g>
+            <rect class="cafe-art__rim" x="34" y="70" width="108" height="8" rx="4" />
+            <text class="cafe-art__mark" x="88" y="120" text-anchor="middle">LH</text>
+          </g>
+          <circle class="cafe-art__drop" data-drop cx="88" cy="62" r="4" />
+          <circle class="cafe-art__drop" data-drop cx="88" cy="62" r="3" />
+        </svg>
+      </div>
+      <p class="pill cafe__pill">
+        <Icon name="coffee" />
+        Café com o Personal
+      </p>
+      <h2 class="section-title cafe__title" id="cafe-title">
+        <span class="cafe__word">Papo</span> <span class="cafe__word">reto,</span>
+        <em><span class="cafe__word">sem</span> <span class="cafe__word">enrolação.</span></em>
+      </h2>
+      <p class="section-lead cafe__lead">
+        Pílulas rápidas no espírito do quadro que eu gravo na academia: o que funciona de verdade no treino, na rotina e
+        no prato. Pega o café e chega mais.
+      </p>
+    </header>
+
+    <ol class="cafe__grid" aria-label="Pílulas do Café com o Personal">
+      {
+        pills.map((pill, index) => (
+          <li class="cafe__cell">
+            <article class="cafe-pill tactile" data-spotlight>
+              <span class="spotlight" aria-hidden="true" />
+              <div class="cafe-pill__top">
+                <span class="cafe-pill__dose" aria-hidden="true">
+                  Dose {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="cafe-pill__tag">
+                  <Icon name={pill.icon} />
+                  {pill.tag}
+                </span>
+              </div>
+              <h3 class="cafe-pill__title">{pill.title}</h3>
+              <p class="cafe-pill__text">{pill.text}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="cafe__manifesto">
+      <p class="cafe__manifesto-text">
+        <span data-manifesto-line>Sem barriga chapada em 7 dias.</span>
+        <span data-manifesto-line>Sem dieta da sopa.</span>
+        <em data-manifesto-line>Aqui é treino, rotina e paciência.</em>
+      </p>
+      <div class="cafe__actions">
+        <a class="btn btn--primary" href={mfitLink('cafe')} target="_blank" rel="noopener noreferrer">
+          Faça parte do meu time
+          <Icon name="arrow" />
+        </a>
+        <a class="btn btn--ghost" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          Ver os vídeos no Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

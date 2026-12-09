@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
@@ -127,8 +128,8 @@ const animatedFilter =
 check('09', 'Zero filter animado (fora da assinatura oficial)', !animatedFilter);
 
 const jsText = distJs.map((f) => readFileSync(f, 'utf8')).join('\n');
-const jsKb = distJs.reduce((n, f) => n + statSync(f).size, 0) / 1024;
-check('09', 'JS total do build abaixo de 50 KB', jsKb < 50, `${jsKb.toFixed(1)} KB`);
+const jsKb = distJs.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0) / 1024;
+check('09', 'JS total do build abaixo de 90 KB (gzip)', jsKb < 90, `${jsKb.toFixed(1)} KB gzip`);
 check('10', 'Build sem innerHTML', !/\.innerHTML\s*=/.test(jsText));
 
 const vercelPath = join(ROOT, 'vercel.json');

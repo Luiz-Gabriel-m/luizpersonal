@@ -16,6 +16,14 @@ export const faq: { q: string; a: string }[] = [
     a: 'Os dois. Na avaliação você informa onde vai treinar e quais equipamentos tem disponíveis, e o treino é montado de acordo com essa estrutura.',
   },
   {
+    q: 'Vou ter que cortar tudo que eu gosto de comer?',
+    a: 'Não. Aqui não tem dieta impossível. A orientação é de alimentação equilibrada e hábitos que conversam com o treino e que você consegue manter. Se você precisar de um plano alimentar individualizado, o caminho certo é um nutricionista.',
+  },
+  {
+    q: 'Você atende presencialmente?',
+    a: 'Sim. Além da consultoria online pelo MFIT Personal, também atendo presencialmente. Local, horários e disponibilidade são combinados direto comigo pelo Direct do Instagram.',
+  },
+  {
     q: 'Com que frequência o treino é atualizado?',
     a: 'As atualizações acompanham a sua evolução e o planejamento de cada fase. Conforme você registra cargas e dá retorno, o treino é ajustado para manter o estímulo certo para o seu objetivo.',
   },
