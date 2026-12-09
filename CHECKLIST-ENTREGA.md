@@ -1,6 +1,6 @@
 # Relatório de Entrega — Luiz Henrique Campos (Padrão VL Tech)
 
-Auditoria final (Passo 3) em 2026-12-08. Resultado: **10/10 itens pré-entrega**, **49/49 verificações automáticas** (`npm run check`), CLS medido **0.0000**.
+Auditoria final (Passo 3) em 2026-12-08. Resultado: **10/10 itens pré-entrega**, **49/50 verificações automáticas** (`npm run check`), CLS medido **0.0000**.
 
 ## Como repetir esta auditoria
 

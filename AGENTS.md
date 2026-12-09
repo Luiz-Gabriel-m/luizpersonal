@@ -42,4 +42,4 @@ Este repositório segue o **Padrão Oficial de Engenharia e Design da VL Tech**.
 2. **Performance 60/120fps:** animar só `transform`/`opacity`; zero `filter: blur()` animado; zero `getBoundingClientRect()` em `scroll`/`mousemove`/`rAF`; `position: sticky` nativo (nunca `pin`); `body { overflow-x: clip }`; loops pausam fora da viewport e com aba oculta; respeitar `prefers-reduced-motion`.
 3. **Padrão Blindado:** zero `<script>` inline executável (conferir `dist/` após `npm run build`), zero `innerHTML`, `target="_blank" rel="noopener noreferrer"` em links externos, `try/catch` em APIs de ambiente.
 4. **Assinatura VL Tech:** `.vl-tech-credit-bar` estritamente após `</footer>`, sem alterar o `<footer>`.
-5. **Auditoria final:** `npm run check` (build + `scripts/audit.mjs`, 49 verificações) + roteiro manual do `CHECKLIST-ENTREGA.md`. Zero comentários no código-fonte.
+5. **Auditoria final:** `npm run check` (build + `scripts/audit.mjs`, 50 verificações) + roteiro manual do `CHECKLIST-ENTREGA.md`. Zero comentários no código-fonte.

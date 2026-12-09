@@ -151,6 +151,25 @@ if (existsSync(vercelPath)) {
 }
 const ignorePath = join(ROOT, '.vercelignore');
 const ignore = existsSync(ignorePath) ? readFileSync(ignorePath, 'utf8') : '';
+const sourcePaths = [
+  ...walk(join(ROOT, 'src'), ['.astro', '.ts', '.js', '.mjs', '.css', '.json']),
+  ...walk(join(ROOT, 'public'), ['.js', '.css', '.svg', '.png', '.webp', '.ico', '.woff2', '.mp4', '.txt', '.json']),
+].map((f) => f.replace(ROOT, '').split('\\').join('/'));
+const ignoreRules = ignore
+  .split(/\r?\n/)
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith('#'));
+const toRegex = (rule) => {
+  const clean = rule.replace(/\/$/, '');
+  const anchored = clean.startsWith('/') || clean.includes('/');
+  const body = clean
+    .replace(/^\//, '')
+    .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+    .replace(/\*/g, '[^/]*');
+  return new RegExp(`${anchored ? '^/' : '(^|/)'}${body}(/|$)`);
+};
+const swallowed = sourcePaths.filter((f) => ignoreRules.some((r) => toRegex(r).test(f)));
+check('10', '.vercelignore não remove nada de src/ ou public/', swallowed.length === 0, swallowed.slice(0, 3).join(', '));
 check('10', '.vercelignore protege arquivos internos', ['padrao-criacao', 'processo-criacao-local', '.agents', 'AGENTS.md'].every((x) => ignore.includes(x)));
 check('10', 'Nenhum .env versionado em dist/', !walk(DIST, ['.env']).length);
 
